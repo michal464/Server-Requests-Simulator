@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="../css/index.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הדמיה</title>
+</head>
+
+<body>
+    <p id="error" class="error-placeholder"></p>
+
+    <div>
+        <form id="clientForm" method="get">
+            <label>Your name:</label><br>
+            <input type="email" id="email"><br>
+            <button id="createClient" type="submit">Create Client</button>
+        </form>
+    </div>
+
+    <button id="simulateBtn">simulation</button>
+    <div id="clientsContainer" class="clients-grid"></div>
+    <div id="displayArea"></div>
+
+    <template id="clientTemplate">
+        <div class="client-column">
+            <div class="clien-header">
+                <label id="lblClient"></label>
+                <button class="createPkg">New Message</button>
+                <button id="inbox">Inbox</button>
+                <button id="outbox">Outbox</button>
+            </div>
+            <div class="client-content"></div>
+        </div>
+    </template>
+
+    <div id="cabelsContainer"></div>
+
+    <template id="cable">
+        <div class="cabelContainer">
+            <div class="cable-line">
+            </div>
+        </div>
+    </template>
+
+    <template id="messageTemplate" class="hide">
+        <form class="pkgForm" method="get">
+            <label>from: </label>
+            <label id="from"></label>
+            <div id="recipients">
+                <label for="msg" class="msg-label">To:</label>
+                <input class="msg" id="msg">
+            </div>
+            <input type="text" id="subject" placeholder="Subject: " />
+            <label for="txtMsg" class="content">Content:</label>
+            <textarea rows="5" cols="25" class="content-text" id="content"></textarea>
+            <button id="sendBtn" type="submit">Send</button>
+        </form>
+    </template>
+
+    <template id="inboxTemplate">
+        <div class="inboxBox">
+            <div class="inMessage"></div>
+        </div>
+    </template>
+
+    <template id="outboxTemplate">
+        <div class="outboxBox">
+            <div class="outMessage"></div>
+        </div>
+    </template>
+
+    <audio id="mesageSound" src="../audio/mesage.wav" preload="auto"></audio>
+    <div id="serverBox">SERVER</div>
+    
+    <script type="module" src="../js/package.js"></script>
+    <script src="../js/lookup.js"></script>
+    <script type="module" src="../js/client.js"></script>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module" src="../js/cabel.js"></script>
+    <script type="module" src="../js/server.js"></script>
+</body>
+
+</html>
